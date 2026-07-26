@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Feliz Cumpleaños Jhuliana</title>
+    <!-- Librería Three.js necesaria para la escena 3D -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Elemento de Audio Global -->
+    <!-- NOTA: Asegúrate de que la ruta y el nombre del archivo sean correctos y no contengan espacios si es posible -->
+    <audio id="background-music" src="music/ManuelMedrano-LaDistancia.mp3" preload="auto" loop></audio>
+
+    <!-- Fondo de Cascada Matrix (Se mantiene fijo en todo el fondo) -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- PANTALLA 1: Carta Inicial Estilo Manitos -->
+    <div id="start-screen" class="screen">
+        <div class="cute-card" id="open-card">
+            <div class="card-inside">
+                <p>Para Jhuliana ❤️</p>
+            </div>
+            <div class="hands-container">
+                <div class="heart-center" id="main-heart">❤️</div>
+                <div class="hand left-hand"></div>
+                <div class="hand right-hand"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2: Conteo Regresivo -->
+    <div id="countdown-screen" class="screen hidden">
+        <h1 id="countdown-number">3</h1>
+    </div>
+
+    <!-- PANTALLA 3: Pantalla de Texto Animado -->
+    <div id="main-screen" class="screen hidden">
+        <h1 id="animated-title"></h1>
+    </div>
+
+    <!-- PANTALLA 4: Pantalla del Gatito (Cascada de Corazones Global) -->
+    <div id="final-screen" class="screen hidden">
+        <!-- Contenedor para las estrellas generadas por JS -->
+        <div id="stars-background"></div>
+        <div class="final-content">
+            <img src="https://media.giphy.com/media/UqlLJ4YY8QrPJaHDAj/giphy.gif" alt="Gatito Feliz Cumpleaños" class="cat-gif">
+        </div>
+    </div>
+
+    <!-- PANTALLA 5: Álbum de Fotos Dobles -->
+    <div id="gallery-screen" class="screen hidden">
+        <div id="gallery-stars"></div> <!-- Contenedor de estrellas específico -->
+        <div class="photo-album-card">
+            <div class="album-header">
+                <h2>Feliz Cumpleaños Jhu ❤️</h2>
+            </div>
+            
+            <div class="book-container" id="bookContainer">
+                <div class="book-page active" data-index="0">
+                    <div class="page-content">
+                        <!-- NOTA: Asegúrate de tener estos archivos de imagen en la misma carpeta o ruta correcta -->
+                        <div class="photo-frame"><img src="imagen1.png" alt="Foto 1" class="planet-photo"></div>
+                        <div class="photo-frame"><img src="imagen2.png" alt="Foto 2" class="planet-photo"></div>
+                    </div>
+                </div>
+                <div class="book-page" data-index="1">
+                    <div class="page-content">
+                        <div class="photo-frame"><img src="imagen3.png" alt="Foto 3" class="planet-photo"></div>
+                        <div class="photo-frame"><img src="imagen4.png" alt="Foto 4" class="planet-photo"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="album-controls">
+                <span id="pageIndicator">Página 1 de 2 📖</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 6: Corazón Tupido de Fotos -->
+    <div id="heart-gallery-screen" class="screen hidden">
+        <div id="heart-stars"></div> <!-- Contenedor de estrellas específico -->
+        <div class="heart-wrapper">
+            <div class="heart-container-photos">
+                <!-- Estructura de fotos para formar el corazón (Clases hc-X para posicionar) -->
+                <div class="photo-card hc-1"><img src="imagen1.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-2"><img src="imagen2.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-3"><img src="imagen3.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-4"><img src="imagen4.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-5"><img src="imagen1.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-6"><img src="imagen2.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-7"><img src="imagen3.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-8"><img src="imagen4.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-center"><img src="imagen1.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-9"><img src="imagen2.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-10"><img src="imagen3.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-11"><img src="imagen4.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-12"><img src="imagen1.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-13"><img src="imagen2.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-14"><img src="imagen3.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-15"><img src="imagen4.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-16"><img src="imagen1.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-17"><img src="imagen2.png" alt="Foto" class="planet-photo"></div>
+                <div class="photo-card hc-18"><img src="imagen3.png" alt="Foto" class="planet-photo"></div>
+            </div>
+            <div class="heart-title">¡Te quiero muchísimo, Jhuliana – 22 años siendo la gran mujer que eres hasta ahora! ❤️</div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 7: GALAXIA 3D (THREE.JS) -->
+    <div id="galaxy-screen" class="screen hidden">
+        <!-- El canvas donde se renderizará la escena 3D -->
+        <canvas id="galaxy-canvas"></canvas>
+        
+        <!-- Mensaje principal flotando encima -->
+        <div class="galaxy-title">
+            ¡Perdón por poco, gracias por tanto! ❤️∞
+        </div>
+        
+        <!-- Botón Final en forma de Corazón -->
+        <button id="heart-btn" class="heart-btn-final">
+            <span class="heart-icon">❤️</span>
+            <span class="btn-text">Abrir carta final</span>
+        </button>
+    </div>
+    
+    <!-- Contenedor oculto con las fotos para que Three.js pueda leerlas y crear la galaxia 3D -->
+    <!-- Se ha movido aquí para mayor limpieza, el orden no afecta la lógica -->
+    <div style="display: none;">
+        <img src="imagen1.png" class="planet-photo" alt="Foto 1">
+        <img src="imagen2.png" class="planet-photo" alt="Foto 2">
+        <img src="imagen3.png" class="planet-photo" alt="Foto 3">
+        <img src="imagen4.png" class="planet-photo" alt="Foto 4">
+    </div>
+
+    <!-- Modal de la Carta Flotante Final -->
+<div id="floating-letter-modal" class="letter-modal hidden">
+    <div class="letter-content-box">
+        <button id="close-letter-btn" class="close-btn">&times;</button>
+        <div class="letter-body">
+            <h2>Para ti, Jhu ❤️</h2>
+            <p>
+                A lo largo de este tiempo me he dado cuenta de la increíble mujer que eres. Tu fuerza, tu sonrisa y cada pequeño detalle tuyo hacen que cualquier lugar sea mejor. 
+            </p>
+            <p>
+                Sé que a veces no soy perfecto y pido perdón por lo poco, pero te agradezco infinitamente por tanto. Gracias por tus risas, por tu apoyo y por tantas cosas que ni con un simple gracias bastaria para los mil te quiero que tengo por darte. Que todos tus sueños se cumplan hoy y siempre. ¡Te quiero muchísimo! ✨
+            </p>
+            <p class="letter-signature">Con todo mi amor ❤️</p>
+        </div>
+    </div>
+</div>
+
+    <!-- Archivo principal de lógica JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

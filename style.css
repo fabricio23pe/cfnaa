@@ -1,0 +1,595 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #000;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#matrix-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+}
+
+.screen:not(.hidden) {
+    opacity: 1;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#countdown-number, #animated-title {
+    font-size: 6rem;
+    font-weight: 900;
+    color: #ff2a85;
+    text-align: center;
+    text-shadow: 0 0 20px rgba(255, 42, 133, 0.8), 0 0 40px rgba(255, 42, 133, 0.5), 0 0 60px rgba(255, 42, 133, 0.3);
+    background: rgba(0, 0, 0, 0.65);
+    padding: 20px 40px;
+    border-radius: 25px;
+    border: 2px solid rgba(255, 42, 133, 0.4);
+    letter-spacing: 2px;
+    animation: softPulse 1.5s infinite ease-in-out;
+}
+
+@keyframes softPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* --- CARTA INICIAL --- */
+#start-screen {
+    pointer-events: auto;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.cute-card {
+    position: relative;
+    width: 260px;
+    height: 340px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 20px;
+    transition: transform 0.3s ease;
+}
+
+.cute-card:hover {
+    transform: scale(1.03);
+}
+
+.card-inside p {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ff2a85;
+    text-align: center;
+}
+
+.hands-container {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.heart-center {
+    position: absolute;
+    top: 20px;
+    font-size: 2.5rem;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    z-index: 2;
+}
+
+.hand {
+    position: absolute;
+    bottom: 0;
+    width: 70px;
+    height: 60px;
+    background: #ffe0d0;
+    border-radius: 35px 35px 10px 10px;
+    border: 2px solid #e0b0a0;
+    transition: transform 0.5s ease;
+}
+
+.left-hand {
+    left: 40px;
+    transform-origin: bottom left;
+}
+
+.right-hand {
+    right: 40px;
+    transform-origin: bottom right;
+}
+
+.cute-card.open .left-hand {
+    transform: translateX(-40px) rotate(-20deg);
+}
+
+.cute-card.open .right-hand {
+    transform: translateX(40px) rotate(20deg);
+}
+
+.cute-card.open .heart-center {
+    transform: scale(1.8);
+    opacity: 0;
+}
+
+.cute-card.open {
+    transform: scale(1.1);
+    opacity: 0;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+/* --- PANTALLA FINAL (GATITO) --- */
+#final-screen {
+    background: #050505;
+    z-index: 20;
+}
+
+#stars-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 2s infinite ease-in-out alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+}
+
+.final-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.cat-gif {
+    max-width: 320px;
+    width: 80vw;
+    height: auto;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+}
+
+/* --- CASCADA DE CORAZONES --- */
+.falling-heart {
+    position: absolute;
+    top: -20px;
+    color: #ff2a85;
+    user-select: none;
+    z-index: 2;
+    pointer-events: none;
+    animation: fall linear forwards;
+    text-shadow: 0 0 10px rgba(255, 42, 133, 0.8);
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* --- CUADERNO DE FOTOS DOBLES --- */
+#gallery-screen {
+    background: #050505;
+    z-index: 30;
+    pointer-events: auto;
+}
+
+#gallery-stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.photo-album-card {
+    position: relative;
+    z-index: 2;
+    background: #ffffff;
+    width: 90%;
+    max-width: 380px;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(255, 255, 255, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    animation: fadeInZoom 0.8s ease forwards;
+}
+
+@keyframes fadeInZoom {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.album-header h2 {
+    font-size: 1.1rem;
+    color: #ff2a85;
+    font-weight: 700;
+    text-align: center;
+}
+
+.book-container {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+.book-page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    transform-origin: left center;
+    transition: transform 0.7s cubic-bezier(0.645, 0.045, 0.355, 1);
+    z-index: 1;
+    pointer-events: none;
+    backface-visibility: hidden;
+}
+
+.book-page.active {
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.book-page.flipped {
+    transform: rotateY(-180deg);
+    z-index: 5;
+}
+
+.page-content {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+}
+
+.photo-frame {
+    width: 50%;
+    height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f0f0f0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.album-controls {
+    text-align: center;
+    width: 100%;
+}
+
+#pageIndicator {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #777;
+}
+
+/* --- PANTALLA DE CORAZÓN TUPIDO --- */
+#heart-gallery-screen {
+    background: #050505;
+    z-index: 40;
+    pointer-events: auto;
+    overflow: hidden;
+}
+
+#heart-stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.heart-wrapper {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.heart-container-photos {
+    position: relative;
+    width: 380px;
+    height: 340px;
+    animation: floatHeart 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatHeart {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(-6px) scale(1.02); }
+}
+
+.photo-card {
+    position: absolute;
+    width: 65px;
+    height: 80px;
+    background: #fff;
+    padding: 4px 4px 14px 4px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(255, 42, 133, 0.7), 0 0 30px rgba(255, 42, 133, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.photo-card.hc-1  { top: 50px;  left: 15px;  transform: rotate(-45deg); z-index: 2; }
+.photo-card.hc-2  { top: 25px;  left: 55px;  transform: rotate(-30deg); z-index: 3; }
+.photo-card.hc-3  { top: 12px;  left: 100px; transform: rotate(-15deg); z-index: 4; }
+.photo-card.hc-4  { top: 12px;  left: 200px; transform: rotate(15deg);  z-index: 4; }
+.photo-card.hc-5  { top: 25px;  left: 245px; transform: rotate(30deg);  z-index: 3; }
+.photo-card.hc-6  { top: 50px;  left: 285px; transform: rotate(45deg);  z-index: 2; }
+.photo-card.hc-7  { top: 20px;  left: 135px; transform: rotate(-5deg);  z-index: 5; }
+.photo-card.hc-8  { top: 20px;  left: 165px; transform: rotate(5deg);   z-index: 5; }
+.photo-card.hc-center { top: 70px; left: 150px; transform: rotate(0deg);   z-index: 6; width: 70px; height: 85px; }
+.photo-card.hc-9  { top: 95px;  left: 5px;   transform: rotate(-35deg); z-index: 3; }
+.photo-card.hc-10 { top: 140px; left: 25px;  transform: rotate(-22deg); z-index: 4; }
+.photo-card.hc-11 { top: 95px;  left: 295px; transform: rotate(35deg);  z-index: 3; }
+.photo-card.hc-12 { top: 140px; left: 275px; transform: rotate(22deg);  z-index: 4; }
+.photo-card.hc-13 { top: 185px; left: 60px;  transform: rotate(-16deg); z-index: 5; }
+.photo-card.hc-14 { top: 225px; left: 95px;  transform: rotate(-8deg);  z-index: 6; }
+.photo-card.hc-15 { top: 185px; left: 240px; transform: rotate(16deg);  z-index: 5; }
+.photo-card.hc-16 { top: 225px; left: 205px; transform: rotate(8deg);   z-index: 6; }
+.photo-card.hc-17 { top: 260px; left: 132px; transform: rotate(-4deg);  z-index: 7; }
+.photo-card.hc-18 { top: 265px; left: 162px; transform: rotate(4deg);   z-index: 8; }
+
+.heart-title {
+    position: relative;
+    z-index: 2;
+    margin-top: 35px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ff2a85;
+    text-shadow: 0 0 10px rgba(255, 42, 133, 0.8);
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* --- PANTALLA GALAXIA 3D --- */
+#galaxy-screen {
+    background: #000;
+    z-index: 50;
+    pointer-events: auto;
+}
+
+#galaxy-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.galaxy-title {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ff69b4;
+    text-shadow: 0 0 10px rgba(255, 20, 147, 0.9);
+    text-align: center;
+    width: 85%;
+    max-width: 600px;
+    padding: 12px 20px;
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(255, 105, 180, 0.3);
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    pointer-events: none;
+}
+
+.galaxy-btn {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    z-index: 100;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ff69b4;
+    border: 2px solid #ff69b4;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+}
+
+.galaxy-btn:hover {
+    background: #ff69b4;
+    color: #fff;
+    box-shadow: 0 0 10px #ff69b4;
+}
+
+/* --- BOTÓN DE CORAZÓN FINAL (NUEVO) --- */
+.heart-btn-final {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #ff69b4;
+    border: 2px solid rgba(255, 105, 180, 0.6);
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+    transition: all 0.3s ease;
+    pointer-events: auto;
+}
+
+.heart-btn-final:hover {
+    background: #ff69b4;
+    color: #fff;
+    border-color: #ff69b4;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+}
+
+.heart-btn-final .heart-icon {
+    font-size: 1.1rem;
+    animation: softPulse 1.2s infinite ease-in-out;
+}
+
+/* --- CARTA FLOTANTE MODAL --- */
+.letter-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.letter-modal:not(.hidden) {
+    opacity: 1;
+}
+
+.letter-content-box {
+    position: relative;
+    background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+    width: 85%;
+    max-width: 420px;
+    padding: 35px 25px 25px 25px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(255, 105, 180, 0.5);
+    border: 3px solid #ff69b4;
+    transform: scale(0.8);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: #333;
+}
+
+.letter-modal:not(.hidden) .letter-content-box {
+    transform: scale(1);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: #ff2a85;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.2s ease;
+}
+
+.close-btn:hover {
+    transform: scale(1.2);
+}
+
+.letter-body h2 {
+    color: #ff2a85;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.letter-body p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    color: #444;
+    text-align: justify;
+}
+
+.letter-signature {
+    text-align: right !important;
+    font-weight: 700;
+    color: #ff2a85;
+    margin-top: 20px;
+    margin-bottom: 0 !important;
+}
